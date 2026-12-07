@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ゆづ チャンネルの数字</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 毎朝自動で更新される公開データだけのページ。デザインは非公開の分析ページと同じ（ゆず黄・葉の緑・珊瑚） */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10130f);--ink:light-dark(#1c2a1f,#eef3e6);--mute:light-dark(#5d6b5f,#a4b09f);
+--yz:#f6c915;--yzf:light-dark(#f6c915,#26230c);--yzi:light-dark(#1c2a1f,#f6d44a);--leaf:light-dark(#2f6b3c,#7fc28c);--coral:light-dark(#e2483c,#ff7a6e);
+--line:light-dark(#e4e8df,#283026);--soft:light-dark(#f4f7ef,#181d16)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10130f;--ink:#eef3e6;--mute:#a4b09f;--yzf:#26230c;--yzi:#f6d44a;--leaf:#7fc28c;--coral:#ff7a6e;--line:#283026;--soft:#181d16}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Zen Maru Gothic",sans-serif;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4.4vw,46px);font-weight:900}h2{font-size:clamp(22px,2.6vw,30px);font-weight:700;margin-bottom:6px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.top{background:var(--yzf);color:var(--yzi)}.who{font-weight:700;font-size:15px;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:26px}
+.kpi{background:light-dark(#fffbe6,#1b1a0b);border-radius:18px;padding:14px 18px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kpi{background:#1b1a0b}}
+.kpi b{display:block;font:900 clamp(28px,3.6vw,40px)/1.1 "Zen Maru Gothic";font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;opacity:.8}.kpi small{display:block;font-size:13px;margin-top:4px;color:var(--coral);font-weight:700}
+.sub{color:var(--mute);margin:0 0 16px;max-width:70ch}
+.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.fig.sm{min-height:240px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:12px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th button{all:unset;cursor:pointer;min-height:32px}th button:focus-visible{outline:2px solid var(--coral)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+.tA{background:var(--yz);color:#1c2a1f}.tS{background:var(--leaf);color:var(--bg)}.tL{border:1.5px solid var(--coral);color:var(--coral)}
+.bar{height:22px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}.bar>div{height:100%;border-radius:9px}
+.cmp{display:grid;gap:18px}.cmp b{font:700 22px "Zen Maru Gothic";font-variant-numeric:tabular-nums}
+.soft{background:var(--soft)}.empty{border:2px dashed var(--line);border-radius:18px;padding:28px;color:var(--mute);text-align:center}
+.scroll{overflow-x:auto}.note{font-size:13px;color:var(--mute)}
+a{color:inherit}
+svg text{font-family:"Zen Kaku Gothic New",sans-serif;fill:var(--mute);font-size:12px}
+@media(max-width:600px){table{font-size:13px}.hide-s{display:none}}
+</style></head><body>
+
+<header class="band top"><div class="in">
+<div class="who" id="who">ゆづ ｰyuzuｰ ／ チャンネルの数字</div>
+<h1 id="h1">読み込み中…</h1>
+<div class="kpis" id="kpis"></div>
+</div></header>
+
+<section class="band soft"><div class="in grid2">
+<div><h2>毎日の再生数</h2><p class="sub">チャンネル全体で、前日から増えた再生数。毎朝6時に記録してる。</p><div class="fig sm" id="daily"><svg></svg></div></div>
+<div><h2>この7日で聞かれた動画</h2><p class="sub" id="wsub">7日前からの再生の増え方。</p><div class="scroll" id="week"></div></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>全動画の再生数（投稿日順）</h2>
+<p class="sub">1本＝1本の棒。ゆず色がアカペラショート。</p>
+<div class="fig" id="tl"><svg></svg></div>
+<div class="legend"><span><i style="background:var(--yz)"></i>アカペラショート</span><span><i style="background:var(--leaf)"></i>その他のショート</span><span><i style="border:2px solid var(--coral)"></i>通常動画（フル）</span></div>
+</div></section>
+
+<section class="band soft"><div class="in grid2">
+<div><h2>型の比較</h2><p class="sub">2025年以降に出した動画の再生数（中央値）。</p><div class="cmp" id="cmp"></div></div>
+<div><h2>全動画</h2><p class="sub">見出しを押すと並べ替え。</p><div class="scroll"><table id="all"></table></div></div>
+</div></section>
+
+<footer class="band"><div class="in note" id="foot">YouTube Data API の公開データを毎朝6時（日本時間）に自動で取得。</div></footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('ja-JP');
+const sg=n=>(n>0?'+':n<0?'−':'±')+fmt(Math.abs(n));
+const col={A:'var(--yz)',S:'var(--leaf)',L:'var(--coral)'},lab={A:'アカペラ',S:'ショート',L:'フル'};
+const med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length?(a.length%2?a[m]:(a[m-1]+a[m])/2):0};
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const days=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const watch=(id,k)=>`https://www.youtube.com/${k==='L'?'watch?v=':'shorts/'}${encodeURIComponent(id)}`;
+const tag=k=>`<span class="tag t${k}">${lab[k]}</span>`;
+const plot=(sel,fn)=>{const s=document.querySelector(sel+' svg');const ro=new ResizeObserver(()=>fn(s,s.clientWidth,s.clientHeight));ro.observe(s)};
+
+function render(D){
+  const V=D.videos,H=D.history,last=H.at(-1);
+  const ago=n=>{for(let i=H.length-1;i>=0;i--)if(days(H[i].date,last.date)>=n)return H[i];return null};
+  const w=ago(7)||(H.length>1?H[0]:null),span=w?days(w.date,last.date):0;
+  document.getElementById('who').textContent=`${D.channel.title} ／ チャンネルの数字（${D.updated} 更新）`;
+  const wv=w?last.views-w.views:null,ws=w?last.subs-w.subs:null;
+  document.getElementById('h1').textContent=w?`この${span}日で ${fmt(wv)}回 再生、登録者 ${sg(ws)}人`:`登録者 ${fmt(D.channel.subs)}人・総再生 ${fmt(last.views)}回`;
+  document.getElementById('kpis').innerHTML=[
+    [fmt(D.channel.subs),'チャンネル登録者',w?`${span}日前から ${sg(ws)}人`:''],
+    [fmt(last.views),'総再生',w?`${span}日前から ${sg(wv)}回`:''],
+    [w?fmt(Math.round(wv/span*10)/10):'—','1日あたりの再生',w?`直近${span}日の平均`:'明日から計算できるよ'],
+    [fmt(V.length),'動画数',`ショート ${V.filter(v=>v.kind!=='L').length}本・フル ${V.filter(v=>v.kind==='L').length}本`]
+  ].map(k=>`<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span>${k[2]?`<small>${esc(k[2])}</small>`:''}</div>`).join('');
+
+  // 毎日の再生
+  const DD=H.slice(1).map((h,i)=>({date:h.date,n:h.views-H[i].views,gap:days(H[i].date,h.date)})).slice(-60);
+  const dbox=document.getElementById('daily');
+  if(!DD.length){dbox.outerHTML='<div class="empty">まだ1日分しか記録がないよ。明日の朝からグラフが伸びていく。</div>'}
+  else plot('#daily',(s,W,Hh)=>{const pl=34,pr=6,pt=22,pb=26,n=DD.length,max=Math.max(10,...DD.map(d=>d.n));
+    const bw=(W-pl-pr)/n,y=v=>Hh-pb-Math.max(0,v)/max*(Hh-pt-pb);let g='';
+    for(const v of [0,Math.round(max/2),max])g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-5}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+    const step=Math.max(1,Math.ceil(n/(W<520?4:8)));
+    DD.forEach((d,i)=>{const X=pl+i*bw,hi=d.n===max;
+      g+=`<rect x="${X+bw*.15}" y="${y(d.n)}" width="${Math.max(1,bw*.7)}" height="${y(0)-y(d.n)}" rx="2" fill="${hi?'var(--coral)':'var(--leaf)'}"><title>${esc(d.date+'：'+d.n+'回'+(d.gap>1?'（'+d.gap+'日分）':''))}</title></rect>`;
+      if(hi)g+=`<text x="${Math.min(Math.max(X+bw/2,40),W-40)}" y="${y(d.n)-7}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${esc(d.date.slice(5).replace('-','/'))} ${d.n}回</text>`;
+      if(i%step===0)g+=`<text x="${X}" y="${Hh-8}">${esc(d.date.slice(5).replace('-','/'))}</text>`});
+    s.innerHTML=g});
+
+  // この7日で聞かれた動画
+  const wk=document.getElementById('week');
+  if(!w){wk.innerHTML='<div class="empty">比べる日がまだないよ。明日から「昨日から増えた分」、1週間後から「7日で増えた分」が出る。</div>'}
+  else{document.getElementById('wsub').textContent=`${w.date.slice(5).replace('-','/')} → ${last.date.slice(5).replace('-','/')} の${span}日で増えた再生。`;
+    const r=V.map(v=>({...v,d:v.views-(w.v[v.id]??0),isNew:!(v.id in w.v)})).filter(v=>v.d>0).sort((a,b)=>b.d-a.d).slice(0,10);
+    wk.innerHTML=r.length?`<table><thead><tr><th>動画</th><th class="n">増えた再生</th><th class="n hide-s">合計</th></tr></thead><tbody>${r.map(v=>`<tr><td><a href="${watch(v.id,v.kind)}">${esc(v.song)}</a>${tag(v.kind)}${v.isNew?'<span class="tag tL">新作</span>':''}</td><td class="n">+${fmt(v.d)}</td><td class="n hide-s">${fmt(v.views)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">この期間は再生の増えた動画がなかったよ。</div>'}
+
+  // 全動画タイムライン
+  plot('#tl',(s,W,Hh)=>{const narrow=W<520,pl=narrow?30:44,pr=12,pt=26,pb=30;
+    const y0=pd(V[0].date).getFullYear(),t0=new Date(y0,0,1).getTime(),t1=pd(last.date).getTime()+30*864e5,max=Math.max(...V.map(v=>v.views))*1.08;
+    const x=d=>pl+(pd(d).getTime()-t0)/(t1-t0)*(W-pl-pr),y=v=>Hh-pb-v/max*(Hh-pt-pb);let g='';
+    const st=max>4000?2000:1000;for(let v=0;v<max;v+=st)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${narrow?v/1000+'k':fmt(v)}</text>`;
+    for(let yr=y0;new Date(yr,0,1).getTime()<t1;yr++){const X=x(yr+'-01-01');g+=`<text x="${X+2}" y="${Hh-8}">${yr}${narrow?'':'年'}</text><line x1="${X}" x2="${X}" y1="${Hh-pb}" y2="${Hh-pb+6}" stroke="var(--mute)"/>`}
+    const top=new Set([...V].sort((a,b)=>b.views-a.views).slice(0,narrow?0:7).map(v=>v.id));
+    for(const v of V){const X=x(v.date),Y=y(v.views),c=col[v.kind];
+      g+=`<a href="${watch(v.id,v.kind)}"><line x1="${X}" x2="${X}" y1="${Hh-pb}" y2="${Y}" stroke="${c}" stroke-width="2.5" opacity=".85"/>`+
+        (v.kind==='L'?`<circle cx="${X}" cy="${Y}" r="5" fill="var(--bg)" stroke="${c}" stroke-width="2.5"/>`:`<circle cx="${X}" cy="${Y}" r="5.5" fill="${c}"/>`)+
+        `<title>${esc(v.date+' '+v.song+'（'+lab[v.kind]+'） '+fmt(v.views)+'回')}</title></a>`;
+      if(top.has(v.id))g+=`<text x="${X}" y="${Y-10}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${esc(v.song)}</text>`}
+    s.innerHTML=g});
+
+  // 型の比較
+  const rec=V.filter(v=>v.date>='2025-01-01');
+  const G=[['A','アカペラショート'],['S','その他のショート'],['L','フルの通常動画']].map(([k,n])=>{const a=rec.filter(v=>v.kind===k).map(v=>v.views);return{k,n,m:med(a),c:a.length}});
+  const mx=Math.max(1,...G.map(x=>x.m));
+  document.getElementById('cmp').innerHTML=G.map(x=>`<div><div style="display:flex;justify-content:space-between;gap:8px"><span>${x.n}（${x.c}本）</span><b>${fmt(Math.round(x.m))}回</b></div><div class="bar"><div style="width:${x.m/mx*100}%;background:${col[x.k]}"></div></div></div>`).join('');
+
+  // 全動画の表
+  let key='views',dir=-1;
+  const cols=[['song','動画',''],['date','投稿日','n hide-s'],['views','再生','n'],['likes','高評価','n hide-s']];
+  const tb=()=>{const r=[...V].sort((a,b)=>(a[key]>b[key]?1:a[key]<b[key]?-1:0)*dir);
+    document.getElementById('all').innerHTML=`<thead><tr>${cols.map(c=>`<th class="${c[2]}"><button data-k="${c[0]}">${c[1]}${key===c[0]?(dir<0?' ↓':' ↑'):''}</button></th>`).join('')}</tr></thead><tbody>${r.map(v=>`<tr><td><a href="${watch(v.id,v.kind)}">${esc(v.song)}</a>${tag(v.kind)}</td><td class="n hide-s">${esc(v.date)}</td><td class="n">${fmt(v.views)}</td><td class="n hide-s">${fmt(v.likes)}</td></tr>`).join('')}</tbody>`};
+  document.getElementById('all').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;dir=key===k?-dir:(k==='song'?1:-1);key=k;tb()});
+  tb();
+  document.getElementById('foot').textContent=`YouTube Data API の公開データを毎朝6時（日本時間）に自動で取得。記録は ${H[0].date} から ${H.length}日分。`;
+}
+
+fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(render)
+ .catch(()=>{document.getElementById('h1').textContent='データを読み込めなかったよ。少し時間をおいて開き直してね。'});
+}
+</script></body></html>
